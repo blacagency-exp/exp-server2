@@ -33,6 +33,12 @@ app.get("/", (req, res) => {
 
 app.use("/api", bookingRequestRoutes)
 app.use("/api", shopRequestRoutes)
+// Tourism is isolated: if its setup throws, the rest of the API (shop, Plateau United) still starts.
+try {
+  app.use("/api", require("./tourism"))
+} catch (err) {
+  console.error("Tourism routes disabled:", err.message)
+}
 
 // Supabase setup
 const supabaseUrl = process.env.SUPABASE_URL
